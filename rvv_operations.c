@@ -42,14 +42,13 @@ int8_t *optimizeCharSeq(const char *seq, int length) {
 void fill_matrix(int *H, const int8_t *seq1, const int8_t *seq2, int rows, int cols, int *max_score) {
     *max_score = 0;
     vint32m1_t current_max_vec = __riscv_vmv_v_x_i32m1(0, 1);
+    size_t vlmax = __riscv_vsetvlmax_e32m1();
+    int temp_diag[vlmax], temp_up[vlmax], temp_left[vlmax], temp_result[vlmax], temp_blosum[vlmax];
 
     for (int d = 2; d <= rows + cols - 2; d++) {
         int i_start = (d <= cols) ? 1 : (d - cols + 1);
         int i_end = (d <= rows) ? (d - 1) : (rows - 1);
         int len = i_end - i_start + 1;
-
-        // Buffers in the stack for VLMAX=32
-        int temp_diag[32], temp_up[32], temp_left[32], temp_result[32], temp_blosum[32];
 
         for (int offset = 0; offset < len; ) {
             size_t vl = __riscv_vsetvl_e32m1(len - offset);
@@ -102,14 +101,13 @@ void fill_matrix(int *H, const int8_t *seq1, const int8_t *seq2, int rows, int c
 void fill_matrix_lmul2(int *H, const int8_t *seq1, const int8_t *seq2, int rows, int cols, int *max_score) {
     *max_score = 0;
     vint32m1_t current_max_vec = __riscv_vmv_v_x_i32m1(0, 1);
+    size_t vlmax = __riscv_vsetvlmax_e32m2();
+    int temp_diag[vlmax], temp_up[vlmax], temp_left[vlmax], temp_result[vlmax], temp_blosum[vlmax];
 
     for (int d = 2; d <= rows + cols - 2; d++) {
         int i_start = (d <= cols) ? 1 : (d - cols + 1);
         int i_end = (d <= rows) ? (d - 1) : (rows - 1);
         int len = i_end - i_start + 1;
-
-        // Buffers in the stack for VLMAX=32
-        int temp_diag[32], temp_up[32], temp_left[32], temp_result[32], temp_blosum[32];
 
         for (int offset = 0; offset < len; ) {
             size_t vl = __riscv_vsetvl_e32m2(len - offset);
@@ -162,14 +160,13 @@ void fill_matrix_lmul2(int *H, const int8_t *seq1, const int8_t *seq2, int rows,
 void fill_matrix_lmul4(int *H, const int8_t *seq1, const int8_t *seq2, int rows, int cols, int *max_score) {
     *max_score = 0;
     vint32m1_t current_max_vec = __riscv_vmv_v_x_i32m1(0, 1);
+    size_t vlmax = __riscv_vsetvlmax_e32m4();
+    int temp_diag[vlmax], temp_up[vlmax], temp_left[vlmax], temp_result[vlmax], temp_blosum[vlmax];
 
     for (int d = 2; d <= rows + cols - 2; d++) {
         int i_start = (d <= cols) ? 1 : (d - cols + 1);
         int i_end = (d <= rows) ? (d - 1) : (rows - 1);
         int len = i_end - i_start + 1;
-
-        // Buffers in the stack for VLMAX=32
-        int temp_diag[32], temp_up[32], temp_left[32], temp_result[32], temp_blosum[32];
 
         for (int offset = 0; offset < len; ) {
             size_t vl = __riscv_vsetvl_e32m4(len - offset);
@@ -222,14 +219,13 @@ void fill_matrix_lmul4(int *H, const int8_t *seq1, const int8_t *seq2, int rows,
 void fill_matrix_lmul8(int *H, const int8_t *seq1, const int8_t *seq2, int rows, int cols, int *max_score) {
     *max_score = 0;
     vint32m1_t current_max_vec = __riscv_vmv_v_x_i32m1(0, 1);
+    size_t vlmax = __riscv_vsetvlmax_e32m8();
+    int temp_diag[vlmax], temp_up[vlmax], temp_left[vlmax], temp_result[vlmax], temp_blosum[vlmax];
 
     for (int d = 2; d <= rows + cols - 2; d++) {
         int i_start = (d <= cols) ? 1 : (d - cols + 1);
         int i_end = (d <= rows) ? (d - 1) : (rows - 1);
         int len = i_end - i_start + 1;
-
-        // Buffers in the stack for VLMAX=32
-        int temp_diag[32], temp_up[32], temp_left[32], temp_result[32], temp_blosum[32];
 
         for (int offset = 0; offset < len; ) {
             size_t vl = __riscv_vsetvl_e32m8(len - offset);
